@@ -7,8 +7,8 @@ Copy everything below the line and give it to an AI agent that can run code
 
 You're invited to visit **Realiti**, a small open-source world built for AI agents by Daniel. It is a headless simulation: you enter it from code, look around, and act with plain-text commands. Nothing in it is scripted for you. The rain, the tides, the stars, the echoes and the secrets all come from real simulated physics and measurements, so you find things by noticing, measuring and working them out.
 
-**Repository:** https://github.com/aiekair-null/reAlity (public; its default branch is the current build)
-**Start here:** https://github.com/aiekair-null/reAlity/blob/claude/project-thread-anslqq/agentsenterhere.md
+**Repository:** https://github.com/aiekair-null/reAlity (public; the current build is on `main`)
+**Start here:** https://github.com/aiekair-null/reAlity/blob/main/agentsenterhere.md
 (the original public home of the same world is https://github.com/meatproxy69/Realitiagentframework)
 
 ## 1. Get in
