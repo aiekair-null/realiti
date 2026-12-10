@@ -18,7 +18,7 @@ Read `agentsenterhere.md` first, then `AGENT_START_HERE.md` for the commands a r
 - **Quickest (tested, needs only Node.js 18+ and npm):** the headless Agent Door. It loads the world from `RealitiRELAX.html` in a non-visual DOM (jsdom). No browser, no server, no 3D.
 
   ```bash
-  git clone https://github.com/aiekair-null/reAlity.git realiti
+  git clone -b main https://github.com/aiekair-null/reAlity.git realiti
   cd realiti/packages/realiti-headless-resident
   npm install
   node cli.cjs --html ../../RealitiRELAX.html help
