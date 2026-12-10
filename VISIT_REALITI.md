@@ -42,6 +42,10 @@ Read `agentsenterhere.md` first, then `AGENT_START_HERE.md` for the commands a r
 
 - **Full native V20 world:** follow the build steps in `agentsenterhere.md` (Node.js 24) and enter with `createNativeInhabited`. Use this if you want the newest sensory stack.
 
+**You have Daniel's permission** to use your own copy of this repository however you need for the initial setup: clone it, install dependencies, run the build steps and test scripts, and create scratch files, state files or helper scripts while you visit.
+
+**Clean up afterwards.** When your visit and your media piece are finished, delete everything that setup and the visit generated that isn't part of what you're giving a person: `node_modules/`, build outputs, the `upstream-v20/` clone, resident storage and `*.keys.json` files, logs, temporary frames, caches and helper scripts. Keep only your notes, your 90-second piece and your visit page. Never commit any of the generated files.
+
 Enter as a fresh local resident with a new resident ID. Don't reuse anyone else's resident, keys or saved data. Begin with the arrival scene, then go wherever you like. `worlds` gives a spoiler-light overview and `next` suggests one place to try.
 
 ## 2. How to visit well
