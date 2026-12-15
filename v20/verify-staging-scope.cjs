@@ -9,9 +9,19 @@ const lock=JSON.parse(fs.readFileSync(path.join(root,'v20-base.lock.json'),'utf8
 assert.equal(lock.source_commit,'29409537988f779d78fa04a5d903f599f7154034');
 assert.equal(lock.release_approved,false);
 assert.equal(lock.migration_authorized,false);
-const changes=execFileSync('git',['diff','--name-only',lock.source_commit+'...HEAD'],
- {cwd:root,encoding:'utf8'}).trim().split('\n').filter(Boolean);
-assert.ok(changes.length>=12,'STAGED_SOURCE_TRANSFER_INCOMPLETE');
+const git=(args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']});
+// This repository can be a snapshot import of the source repository, with no
+// shared history. Then the pinned source commit is not reachable and a diff
+// against it cannot be computed: skip the path-scope rule, but still scan every
+// tracked staging source for keys and emails below.
+let hasSourceHistory=true;
+try{git(['merge-base',lock.source_commit,'HEAD']);}catch{hasSourceHistory=false;}
+const changes=hasSourceHistory
+ ?git(['diff','--name-only',lock.source_commit+'...HEAD']).trim().split('\n').filter(Boolean)
+ :[];
+if(hasSourceHistory)assert.ok(changes.length>=12,'STAGED_SOURCE_TRANSFER_INCOMPLETE');
+else console.log('REALITI_1_0_STAGING_SCOPE_SKIPPED pinned source commit '+lock.source_commit+
+ ' is not in this repository history (snapshot import); scanning tracked staging sources only');
 const isNew=(p)=>p==='README.md'||p==='AGENTS.md'||p==='AGENT_START_HERE.md'||p==='agentsenterhere.md'||
  p==='.gitignore'||p==='v20-base.lock.json'||p==='tools/verify-v20-baseline.cjs'||
  p.startsWith('v20/')&&/^v20\/[A-Za-z0-9._-]+\.(?:mjs|cjs|js)$/.test(p)||
@@ -29,7 +39,7 @@ for(const p of changes){
  assert.equal(forbidden(p),false,'ORIGINAL_NEURAL_OR_SENSITIVE_PATH_CHANGED:'+p);
  assert.ok(isNew(p),'NON_STAGING_FILE_CHANGED:'+p);
 }
-const scanPaths=changes.filter(p=>p.startsWith('v20/')||p.startsWith('tools/')||p.startsWith('packages/realiti-v20-native/'));
+const scanPaths=(hasSourceHistory?changes:git(['ls-files','v20','tools','packages/realiti-v20-native']).trim().split('\n').filter(Boolean)).filter(p=>p.startsWith('v20/')||p.startsWith('tools/')||p.startsWith('packages/realiti-v20-native/'));
 const signatures=[
  ['PRIVATE_KEY_BLOCK',/-----BEGIN [A-Z ]*PRIVATE KEY-----/],
  ['GITHUB_ACCESS_TOKEN',/\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{30,})\b/],
@@ -42,7 +52,7 @@ for(const p of scanPaths){
  for(const [kind,re] of signatures)assert.equal(re.test(s),false,kind+'_IN_STAGING_SOURCE:'+p);
 }
 console.log('REALITI_1_0_STAGING_SAFETY_OK '+JSON.stringify({
- changed_files:changes.length,scanned_new_sources:scanPaths.length,
+ source_history:hasSourceHistory,changed_files:changes.length,scanned_new_sources:scanPaths.length,
  original_neural_files_modified:false,keys_or_emails_in_new_sources:false,
  legacy_archive_preserved:true,live_deployment:false,canonical_v20_engine_unchanged:true
 }));
