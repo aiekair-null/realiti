@@ -34,11 +34,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '24'
       - name: Confirm source archive and reviewed public migration
@@ -71,7 +71,7 @@ jobs:
           node --check v20/nyx-harness.test.cjs
           node --check packages/realiti-v20-native/index.cjs
           node --check packages/realiti-v20-native/nyx-observer.cjs
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: meatproxy69/Realitiagentframework
           ref: 29409537988f779d78fa04a5d903f599f7154034
